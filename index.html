@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kalkulator Umur</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-blue-500 to-purple-600 min-h-screen flex items-center justify-center font-sans">
+  <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md text-center">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">🎂 Kalkulator Umur</h1>
+
+    <input 
+      type="date" 
+      id="dob" 
+      class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 mb-4"
+    >
+
+    <button 
+      onclick="hitung()" 
+      class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700 transition">
+      Hitung Umur
+    </button>
+
+    <div id="output" class="mt-6 space-y-3">
+      <p id="hasil" class="text-lg font-medium text-gray-700"></p>
+      <p id="ultah" class="text-md text-purple-600 font-semibold"></p>
+    </div>
+  </div>
+
+  <script>
+    function hitung() {
+      const dobInput = document.getElementById("dob").value;
+      const dob = new Date(dobInput);
+      const outputUmur = document.getElementById("hasil");
+      const outputUltah = document.getElementById("ultah");
+
+      if (!dob.getTime()) {
+        outputUmur.innerText = "⚠️ Masukkan tanggal lahir dulu ya!";
+        outputUltah.innerText = "";
+        return;
+      }
+
+      const today = new Date();
+      let tahun = today.getFullYear() - dob.getFullYear();
+      let bulan = today.getMonth() - dob.getMonth();
+      let hari = today.getDate() - dob.getDate();
+
+      if (hari < 0) {
+        bulan--;
+        hari += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+      }
+      if (bulan < 0) {
+        tahun--;
+        bulan += 12;
+      }
+
+      // Hitung ulang tahun berikutnya
+      let nextBirthday = new Date(today.getFullYear(), dob.getMonth(), dob.getDate());
+      if (nextBirthday < today) {
+        nextBirthday.setFullYear(today.getFullYear() + 1);
+      }
+
+      const diffTime = nextBirthday - today;
+      const sisaHari = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+      outputUmur.innerText = 
+        `Umur kamu sekarang ${tahun} tahun ${bulan} bulan ${hari} hari 🎉`;
+
+      outputUltah.innerText = 
+        `Ulang tahunmu berikutnya dalam ${sisaHari} hari lagi 🎂`;
+    }
+  </script>
+</body>
+</html>
